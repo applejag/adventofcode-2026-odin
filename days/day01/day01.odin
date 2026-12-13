@@ -86,13 +86,9 @@ Elem :: struct {
 count_elems :: proc(input: []int) -> []Elem {
 	m := make(map[int]int)
 	defer delete(m)
-	highest := 0
 
 	for n in input {
 		m[n] += 1
-		if m[n] > highest {
-			highest = m[n]
-		}
 	}
 
 	counted := make([dynamic]Elem, 0, len(m))
