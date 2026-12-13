@@ -58,9 +58,9 @@ part1 :: proc(input: []int) -> int {
 		return sort.compare_ints(b.Count, a.Count)
 	})
 
-	log.debugf("top #1: %d", counted[0].N)
-	log.debugf("top #2: %d", counted[1].N)
-	log.debugf("top #3: %d", counted[2].N)
+	log.debugf("top #1: %d, appeared %d times", counted[0].N, counted[0].Count)
+	log.debugf("top #2: %d, appeared %d times", counted[1].N, counted[1].Count)
+	log.debugf("top #3: %d, appeared %d times", counted[2].N, counted[2].Count)
 	return counted[0].N * counted[1].N * counted[2].N
 }
 
@@ -72,9 +72,9 @@ part2 :: proc(input: []int) -> int {
 		return sort.compare_ints(a.Count, b.Count)
 	})
 
-	log.debugf("bottom #1: %d", counted[0].N)
-	log.debugf("bottom #2: %d", counted[1].N)
-	log.debugf("bottom #3: %d", counted[2].N)
+	log.debugf("bottom #1: %d, appeared %d times", counted[0].N, counted[0].Count)
+	log.debugf("bottom #2: %d, appeared %d times", counted[1].N, counted[1].Count)
+	log.debugf("bottom #3: %d, appeared %d times", counted[2].N, counted[2].Count)
 	return counted[0].N * counted[1].N * counted[2].N
 }
 
