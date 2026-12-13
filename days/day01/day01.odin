@@ -20,7 +20,7 @@ main :: proc() {
 
 	flags.parse_or_exit(&opt, os.args, .Unix, .Auto)
 
-	log.info("reading input file")
+	log.debug("reading input file")
 	input_data: []byte
 	if opt.input != nil {
 		data, err := os.read_entire_file(opt.input, context.allocator)
@@ -41,7 +41,7 @@ main :: proc() {
 
 	input := parse(input_data)
 	defer delete(input)
-	log.infof("parsed input file, len=%d", len(input))
+	log.debugf("parsed input file, len=%d", len(input))
 
 	result_part1 := part1(input[:])
 	log.infof("part 1: %d", result_part1)
@@ -58,9 +58,9 @@ part1 :: proc(input: []int) -> int {
 		return sort.compare_ints(b.Count, a.Count)
 	})
 
-	log.infof("top #1: %d", counted[0].N)
-	log.infof("top #2: %d", counted[1].N)
-	log.infof("top #3: %d", counted[2].N)
+	log.debugf("top #1: %d", counted[0].N)
+	log.debugf("top #2: %d", counted[1].N)
+	log.debugf("top #3: %d", counted[2].N)
 	return counted[0].N * counted[1].N * counted[2].N
 }
 
@@ -72,9 +72,9 @@ part2 :: proc(input: []int) -> int {
 		return sort.compare_ints(a.Count, b.Count)
 	})
 
-	log.infof("bottom #1: %d", counted[0].N)
-	log.infof("bottom #2: %d", counted[1].N)
-	log.infof("bottom #3: %d", counted[2].N)
+	log.debugf("bottom #1: %d", counted[0].N)
+	log.debugf("bottom #2: %d", counted[1].N)
+	log.debugf("bottom #3: %d", counted[2].N)
 	return counted[0].N * counted[1].N * counted[2].N
 }
 
