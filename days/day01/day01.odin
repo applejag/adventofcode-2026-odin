@@ -43,11 +43,47 @@ main :: proc() {
 	defer delete(input)
 	log.infof("parsed input file, len=%d", len(input))
 
-	result := part1(input[:])
-	log.infof("result: %d", result)
+	result_part1 := part1(input[:])
+	log.infof("part 1: %d", result_part1)
+
+	result_part2 := part2(input[:])
+	log.infof("part 2: %d", result_part2)
 }
 
 part1 :: proc(input: []int) -> int {
+	counted := count_elems(input)
+	defer delete(counted)
+
+	sort.quick_sort_proc(counted, proc(a, b: Elem) -> int {
+		return sort.compare_ints(b.Count, a.Count)
+	})
+
+	log.infof("top #1: %d", counted[0].N)
+	log.infof("top #2: %d", counted[1].N)
+	log.infof("top #3: %d", counted[2].N)
+	return counted[0].N * counted[1].N * counted[2].N
+}
+
+part2 :: proc(input: []int) -> int {
+	counted := count_elems(input)
+	defer delete(counted)
+
+	sort.quick_sort_proc(counted, proc(a, b: Elem) -> int {
+		return sort.compare_ints(a.Count, b.Count)
+	})
+
+	log.infof("bottom #1: %d", counted[0].N)
+	log.infof("bottom #2: %d", counted[1].N)
+	log.infof("bottom #3: %d", counted[2].N)
+	return counted[0].N * counted[1].N * counted[2].N
+}
+
+Elem :: struct {
+	N:     int,
+	Count: int,
+}
+
+count_elems :: proc(input: []int) -> []Elem {
 	m := make(map[int]int)
 	defer delete(m)
 	highest := 0
@@ -59,25 +95,12 @@ part1 :: proc(input: []int) -> int {
 		}
 	}
 
-	Elem :: struct {
-		N:     int,
-		Count: int,
-	}
-
 	counted := make([dynamic]Elem, 0, len(m))
-	defer delete(counted)
 	for n, count in m {
 		append(&counted, Elem{N = n, Count = count})
 	}
 
-	sort.quick_sort_proc(counted[:], proc(a, b: Elem) -> int {
-		return sort.compare_ints(b.Count, a.Count)
-	})
-
-	log.infof("top #1: %d", counted[0].N)
-	log.infof("top #2: %d", counted[1].N)
-	log.infof("top #3: %d", counted[2].N)
-	return counted[0].N * counted[1].N * counted[2].N
+	return counted[:]
 }
 
 parse :: proc(input: []byte) -> [dynamic]int {
